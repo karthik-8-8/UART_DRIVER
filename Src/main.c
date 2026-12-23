@@ -4,29 +4,30 @@
 //#include "stdio.h"
 
 
+
+
 int main(void)
 {
+    SystemClock_Config();
 
- SystemClock_Config();
- USART2_Init();
+    USART2_ITR_Init();
 
- uint32_t status;
- uint8_t  data;
+    uint8_t pending_data = 0;
+    uint8_t pending_valid = 0;
 
- while(1)
- {
-	 if(USART2_IsDataAvailable())
-	 {
-		 uint32_t status = USART2_Read(&status);
-		 if(USARTif_Overrun_error()|USARTif_Noise_error()|
-		 			USARTif_Framing_error())
-		 	{
-		 	continue;
-		 	}
+    while(1)
+    {
+        if(!pending_valid)
+        {
+            pending_valid = USART2_RxDequeue(&pending_data);
+        }
 
-		 USART2_WriteChar(data);
-	 }
-
- }
-
+        if(pending_valid)
+        {
+            if(USART2_QueueChar(pending_data))
+            {
+                pending_valid = 0;
+            }
+        }
+    }
 }

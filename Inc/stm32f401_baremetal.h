@@ -19,7 +19,7 @@
 #define TIM2_BASE	   0x40000000UL
 #define SYSCFG_BASE    0x40013800UL
 #define EXTI_BASE	   0x40013C00UL
-#define NVIC_BASE	   0xE000E100UL
+#define NVIC_BASE	   0xE000E000UL
 #define USART2_BASE    0x40004400UL
 
 #define RCC_CR		reg_32(RCC_BASE_ADDR+0x00) //offset of RCC_CR
@@ -54,12 +54,14 @@
 #define EXTI_PR		reg_32(EXTI_BASE+0x14)
 
 
-#define NVIC_ISER0  reg_32(NVIC_BASE+0x00)
+#define NVIC_ISER0  reg_32(NVIC_BASE+0x100)
+#define NVIC_ISER1  reg_32(NVIC_BASE+0x104)
 
 #define USART2_SR	reg_32(USART2_BASE+0x00)
 #define USART2_DR	reg_32(USART2_BASE+0x04)
 #define USART2_BRR	reg_32(USART2_BASE+0x08)
 #define USART2_CR1	reg_32(USART2_BASE+0x0C)
+#define USART2_CR3  reg_32(USART2_BASE+0x14)
 
 
 
